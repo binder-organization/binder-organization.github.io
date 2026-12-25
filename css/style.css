@@ -5,6 +5,7 @@
     --light-bg: #f5f5f7;
     --text-color: #1d1d1f;
     --border-color: #d2d2d7;
+    --divider-color: var(--border-color);
     --text-secondary: #86868b;
     --body-bg: #ffffff;
     --navbar-bg: rgba(255, 255, 255, 0.98);
@@ -29,6 +30,7 @@
     --light-bg: #1c1c1e;
     --text-color: #f5f5f7;
     --border-color: #38383a;
+    --divider-color: var(--border-color);
     --text-secondary: #98989d;
     --body-bg: #000000;
     --navbar-bg: rgba(28, 28, 30, 0.98);
@@ -51,6 +53,11 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -94,16 +101,6 @@ body {
     margin-bottom: 3rem;
     color: var(--primary-color);
     font-weight: 600;
-}
-
-.section-title::after {
-    content: "";
-    display: block;
-    width: 60px;
-    height: 3px;
-    background: var(--accent-color);
-    margin: 0.8rem auto 0;
-    border-radius: 2px;
 }
 
 /* 通用文本 */
@@ -159,7 +156,7 @@ body {
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
     /* 只过渡真正会变化的属性：all 会把主题切换等无关属性一起纳入动画，
        收缩过程中容易表现为整条导航栏抖动。 */
-    transition: padding 0.3s ease, box-shadow 0.3s ease;
+    transition: padding 0.6s ease, box-shadow 0.6s ease;
 }
 
 .navbar.shrink {
@@ -191,18 +188,11 @@ body {
 .nav-logo img {
     height: 36px;
     width: auto;
-    transition: height 0.3s ease;
+    transition: height 0.6s ease;
 }
 
 .navbar.shrink .nav-logo img {
     height: 28px;
-}
-
-.nav-site-name {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    white-space: nowrap;
 }
 
 .nav-links {
@@ -330,10 +320,10 @@ body {
     }
 }
 
-/* 首页/产品/文档的特性区块：与文章页同一套版式，每块都用圆角矩形包裹。
+/* 首页/产品/文档的特性区块：无背景填充和边框，相邻区块之间用细分隔线区分。
    .section 默认 flex: 1 会按视口剩余高度把每个区块撑开，导致块与块之间的
    上下间距随窗口高度变化、看起来没对齐；这里改成按内容高度排列并用固定内边距，
-   矩形宽度与文章页列表一样受 max-width 900px 约束，左右边缘自然对齐。 */
+   内容宽度受 max-width 900px 约束，左右边缘自然对齐。 */
 .feature-section {
     flex: none;
     padding: 0.75rem 1rem;
@@ -348,10 +338,24 @@ body {
 }
 
 .feature-section .feature-layout {
-    background: var(--light-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
+    background: transparent;
+    border: none;
     padding: 2rem 2.5rem;
+}
+
+/* 相邻特性区块之间用一条细分隔线区分，不再使用卡片边框 */
+.feature-section + .feature-section {
+    padding-top: 0;
+}
+
+.feature-section + .feature-section::before {
+    content: "";
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: 1px;
+    margin: 0 auto 0.75rem;
+    background: var(--divider-color);
 }
 
 /* 通用左右布局：左图，右上文本，右下链接 */
@@ -459,16 +463,15 @@ body {
     }
 
     .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         padding: 1rem 0.5rem;
-        border-bottom: 1px solid var(--nav-link-border);
+        border-bottom: 1px solid var(--divider-color);
+        border-radius: 0;
         width: 100%;
-        text-align: left;
+        text-align: center;
         font-size: 1.05rem;
-        transition: background 0.2s ease;
-    }
-
-    .nav-link:hover {
-        background: var(--light-bg);
     }
 
     .nav-link:last-child {
@@ -481,7 +484,7 @@ body {
         text-align: center;
     }
 
-    /* 窄窗口的矩形内边距收窄，避免把 400px 的可用宽度吃掉太多 */
+    /* 窄窗口的内容内边距收窄，避免把 400px 的可用宽度吃掉太多 */
     .feature-section .feature-layout {
         padding: 1.5rem 1.25rem;
     }
@@ -575,7 +578,7 @@ body.menu-open {
     gap: 0.25rem;
     margin-left: 0.5rem;
     padding-left: 0.5rem;
-    border-left: 1px solid var(--border-color);
+    border-left: 1px solid var(--divider-color);
 }
 
 .lang-btn {
@@ -587,7 +590,7 @@ body.menu-open {
     font-weight: 500;
     color: var(--text-secondary);
     border-radius: 4px;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .lang-btn:hover {
@@ -609,14 +612,16 @@ body.menu-open {
         border-left: none;
         margin-left: 0;
         padding-left: 0;
-        margin-top: 1rem;
+        margin-top: 0.5rem;
         padding-top: 1rem;
-        border-top: 1px solid var(--nav-link-border);
+        border-top: 1px solid var(--divider-color);
         justify-content: center;
+        width: 100%;
     }
 
     .theme-toggle {
         margin-left: 0;
+        margin-top: 0.5rem;
     }
 
     .nav-actions {
@@ -625,7 +630,7 @@ body.menu-open {
     }
 }
 
-/* 文章列表页：纵向排列的圆角矩形卡片 */
+/* 文章列表页：纵向排列，无背景填充和边框，相邻文章之间用细分隔线区分 */
 .article-list {
     display: flex;
     flex-direction: column;
@@ -635,14 +640,23 @@ body.menu-open {
 }
 
 .article-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 300px;
     padding: 1.5rem 1.75rem;
-    background: var(--light-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    overflow: hidden;
+    background: transparent;
+    border: none;
+}
+
+.article-card + .article-card::before {
+    content: "";
+    position: absolute;
+    top: -0.75rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--divider-color);
 }
 
 /* 标题在矩形左上方，链接只包住文字本身，卡片空白处不响应点击 */

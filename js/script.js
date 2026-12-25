@@ -1,6 +1,7 @@
 function initApp() {
     var hamburger = document.querySelector('.hamburger');
     var navLinks = document.querySelector('.nav-links');
+    var isMenuOpen = false;
 
     var backdrop = document.createElement('div');
     backdrop.className = 'nav-backdrop';
@@ -10,17 +11,21 @@ function initApp() {
      // current pixel position, so no "animation in progress" mutex flag is needed — that flag
      // swallows clicks during the animation, causing a stale-then-jump effect that looks like jitter.
     function openMenu() {
+        isMenuOpen = true;
         hamburger.classList.add('active');
         navLinks.classList.add('open');
         backdrop.classList.add('active');
         document.body.classList.add('menu-open');
+        resetNavbarShrinkTracking();
     }
 
     function closeMenu() {
+        isMenuOpen = false;
         hamburger.classList.remove('active');
         navLinks.classList.remove('open');
         backdrop.classList.remove('active');
         document.body.classList.remove('menu-open');
+        resetNavbarShrinkTracking();
     }
 
     if (hamburger && navLinks) {
@@ -84,6 +89,11 @@ function initApp() {
         return window.pageYOffset || document.documentElement.scrollTop;
     }
 
+    function resetNavbarShrinkTracking() {
+        directionBaselineTop = readScrollTop();
+        rebaselineAfterFlip = false;
+    }
+
     function applyShrinkState(nextShrunk) {
         if (navbar.classList.contains('shrink') !== nextShrunk) {
             rebaselineAfterFlip = true;
@@ -95,6 +105,14 @@ function initApp() {
     function resolveNavbarShrink() {
         scrollScheduled = false;
         var currentTop = readScrollTop();
+
+        // 窄屏菜单打开时会锁定页面滚动，浏览器在此期间派发的滚动事件不代表
+        // 用户滚动了页面；忽略它们，避免导航栏在收缩与展开之间来回切换而抽搐。
+        if (isMenuOpen) {
+            directionBaselineTop = currentTop;
+            rebaselineAfterFlip = false;
+            return;
+        }
 
         // When the shrink state changes, the navbar shrinks by 1rem; at the bottom of the
          // page the browser clamps scrollTop back once and fires another scroll event.  That
