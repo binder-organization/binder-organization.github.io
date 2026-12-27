@@ -719,16 +719,14 @@ body.menu-open {
     color: var(--text-secondary);
 }
 
-/* 正文页：顶部横幅与列表页完全一致，文章自身内容装进一个比页面窄的圆角矩形 */
+/* 正文页：顶部横幅与列表页完全一致，正文与其他页面一样直接铺在页面背景上，
+   不使用背景填充、边框和圆角 */
 .article-box {
     display: flex;
     flex-direction: column;
     max-width: 860px;
     margin: 0 auto;
     padding: 2.75rem 3rem;
-    background: var(--light-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
 }
 
 /* 标题左对齐并清掉全局 .section h2 的居中与 3rem 下边距；
@@ -769,7 +767,7 @@ body.menu-open {
     white-space: pre-line;
 }
 
-/* content 比其余层级再往里收一点，不贴着矩形边缘 */
+/* content 比其余层级再往里收一点，不贴着阅读区边缘 */
 .article-box-content {
     flex: 1;
     margin-top: 1.75rem;
@@ -844,7 +842,7 @@ body.menu-open {
     border-radius: 0.5rem;
 }
 
-/* footer 在 content 下方、矩形右下角 */
+/* footer 在 content 下方、阅读区右下角 */
 .article-box-footer {
     margin-top: 4rem;
     font-size: 1.05rem;

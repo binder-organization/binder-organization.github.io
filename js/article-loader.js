@@ -10,8 +10,7 @@
 //
 // View layout:
 //   List card   — title top-left, grey meta line (time + author) below, preview text below that
-//   Reading view — article title at page top, then a rounded rectangle containing:
-//                  header top-left, content in the centre, footer bottom-right
+//   Reading view — article title at page top, then header, content and footer
 
 var articleDirectory = "assets/articles";
 var articleManifestFileName = "index.json";
